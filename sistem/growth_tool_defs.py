@@ -287,4 +287,27 @@ GROWTH_TOOL_DECLARATIONS = [
             "required": ["action"],
         },
     },
+    {
+        "name": "creator_pipeline",
+        "description": "Unity üretiminden yerel video doğrulamasına, thumbnail ve Türkçe YouTube taslak manifestine kadar üretim hattını çalıştırır. Harici Unity/YouTube adımlarını gerçekleşmiş gibi göstermez; OAuth olmadan yükleme veya yayın yapmaz.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "action": {"type": "STRING", "enum": ["plan", "unity_project", "package", "validate", "youtube_draft"], "description": "plan | unity_project | package | validate | youtube_draft"},
+                "game_name": {"type": "STRING", "description": "Unity oyunu/projesi adı"},
+                "topic": {"type": "STRING", "description": "Harita veya video konusu"},
+                "description": {"type": "STRING", "description": "Video ve proje açıklaması"},
+                "audience": {"type": "STRING", "description": "YouTube hedef kitlesi"},
+                "title": {"type": "STRING", "description": "YouTube başlığı; boşsa otomatik üretilir"},
+                "tags": {"type": "STRING", "description": "Virgülle ayrılmış etiketler"},
+                "project_path": {"type": "STRING", "description": "Unity proje klasörü"},
+                "unity_action": {"type": "STRING", "description": "generate | open_editor | build_scene | test"},
+                "unity_editor_path": {"type": "STRING", "description": "Unity.exe tam yolu"},
+                "video_path": {"type": "STRING", "description": "Kullanıcının verdiği MP4/WebM dosyasının yolu"},
+                "output_dir": {"type": "STRING", "description": "Yerel üretim çıktısı klasörü"},
+                "run_id": {"type": "STRING", "description": "Tekrar çalıştırılabilir üretim kimliği"},
+            },
+            "required": ["action"],
+        },
+    },
 ]

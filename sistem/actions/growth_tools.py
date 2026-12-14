@@ -15,12 +15,13 @@ from actions.finance_coach import run_finance_coach
 from actions.ai_panel import run_ai_panel
 from actions.autonomous_business import run_autonomous_business
 from actions.unity_builder import run_unity_builder
+from actions.creator_pipeline import run_creator_pipeline
 from actions.halal_policy import run_halal_screen
 
 GROWTH_TOOL_NAMES = {
     "growth_status", "brand_profile", "product_research", "shopify_manager",
     "marketing_ai", "content_creator", "lead_generation",
-    "finance_coach", "ai_panel", "unity_builder",
+    "finance_coach", "ai_panel", "unity_builder", "creator_pipeline",
     "autonomous_business", "halal_screen",
 }
 
@@ -33,6 +34,8 @@ def execute_growth_tool(name: str, args: dict[str, Any] | None = None) -> str:
         return run_autonomous_business(args)
     if name == "unity_builder":
         return run_unity_builder(args)
+    if name == "creator_pipeline":
+        return run_creator_pipeline(args)
     if name == "brand_profile":
         return run_brand_profile(args)
     if name == "halal_screen":
